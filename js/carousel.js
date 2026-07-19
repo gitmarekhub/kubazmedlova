@@ -40,58 +40,59 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  document.querySelectorAll(".project-swiper").forEach((swiperEl) => {
-    const originalSlides = swiperEl.querySelectorAll(
-      ".swiper-slide:not(.swiper-slide-duplicate)",
-    );
+  document
+    .querySelectorAll(".project-swiper, .project-static")
+    .forEach((galleryEl) => {
+      const originalSlides = galleryEl.querySelectorAll(
+        ".swiper-slide, .static-slide",
+      );
 
-    // Předem načti rozměry všech obrázků v galerii
-    originalSlides.forEach((slide) => {
-      const src = slide.querySelector("img").getAttribute("src");
-      getImageSize(src); // spustí cache na pozadí
-    });
+      // Předem načti rozměry všech obrázků v galerii
+      originalSlides.forEach((slide) => {
+        const src = slide.querySelector("img").getAttribute("src");
+        getImageSize(src); // spustí cache na pozadí
+      });
 
-    originalSlides.forEach((slide, i) => {
-      const img = slide.querySelector("img");
-      img.style.cursor = "zoom-in";
+      originalSlides.forEach((slide, i) => {
+        const img = slide.querySelector("img");
 
-      img.addEventListener("click", async () => {
-        const urls = Array.from(originalSlides).map((s) =>
-          s.querySelector("img").getAttribute("src"),
-        );
+        img.addEventListener("click", async () => {
+          const urls = Array.from(originalSlides).map((s) =>
+            s.querySelector("img").getAttribute("src"),
+          );
 
-        // Načti rozměry všech fotek (z cache pokud dostupné)
-        const items = await Promise.all(
-          urls.map(async (src) => {
-            const size = await getImageSize(src);
-            return { src, w: size.w, h: size.h };
-          }),
-        );
+          // Načti rozměry všech fotek (z cache pokud dostupné)
+          const items = await Promise.all(
+            urls.map(async (src) => {
+              const size = await getImageSize(src);
+              return { src, w: size.w, h: size.h };
+            }),
+          );
 
-        const pswp = document.querySelector(".pswp");
+          const pswp = document.querySelector(".pswp");
 
-        const options = {
-          index: i,
-          bgOpacity: 0.95,
-          showHideOpacity: true,
-          closeOnScroll: false,
-          maxSpreadZoom: 4,
-          getDoubleTapZoom: (isMouseClick, item) => {
-            if (isMouseClick) return item.initialZoomLevel < 0.7 ? 1 : 1.5;
-            return item.initialZoomLevel < 0.7 ? 1 : 1.33;
-          },
-          showAnimationDuration: 200,
-          hideAnimationDuration: 200,
-        };
+          const options = {
+            index: i,
+            bgOpacity: 0.95,
+            showHideOpacity: true,
+            closeOnScroll: false,
+            maxSpreadZoom: 4,
+            getDoubleTapZoom: (isMouseClick, item) => {
+              if (isMouseClick) return item.initialZoomLevel < 0.7 ? 1 : 1.5;
+              return item.initialZoomLevel < 0.7 ? 1 : 1.33;
+            },
+            showAnimationDuration: 200,
+            hideAnimationDuration: 200,
+          };
 
-        const gallery = new PhotoSwipe(
-          pswp,
-          PhotoSwipeUI_Default,
-          items,
-          options,
-        );
-        gallery.init();
+          const gallery = new PhotoSwipe(
+            pswp,
+            PhotoSwipeUI_Default,
+            items,
+            options,
+          );
+          gallery.init();
+        });
       });
     });
-  });
 });

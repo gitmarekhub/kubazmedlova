@@ -7,12 +7,14 @@ document.addEventListener("DOMContentLoaded", () => {
   hamburger.addEventListener("click", () => {
     const isOpen = mobileMenu.classList.toggle("active");
     hamburger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    document.body.classList.toggle("menu-open", isOpen);
   });
 
   document.querySelectorAll("#mobile-menu a").forEach((link) => {
     link.addEventListener("click", () => {
       mobileMenu.classList.remove("active");
       hamburger.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("menu-open");
     });
   });
 
