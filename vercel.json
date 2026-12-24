@@ -50,7 +50,7 @@
       ]
     },
     {
-      "source": "/vr/tiles/(.*)",
+      "source": "/vr/tiles-1500/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

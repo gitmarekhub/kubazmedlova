@@ -5,21 +5,17 @@ var APP_DATA = {
       "name": "Vstup",
       "levels": [
         {
-          "tileSize": 256,
-          "size": 256,
+          "tileSize": 250,
+          "size": 250,
           "fallbackOnly": true
         },
         {
-          "tileSize": 512,
-          "size": 512
+          "tileSize": 750,
+          "size": 750
         },
         {
-          "tileSize": 512,
-          "size": 1024
-        },
-        {
-          "tileSize": 512,
-          "size": 2048
+          "tileSize": 750,
+          "size": 1500
         }
       ],
       "faceSize": 1500,
@@ -43,21 +39,17 @@ var APP_DATA = {
       "name": "Chodba",
       "levels": [
         {
-          "tileSize": 256,
-          "size": 256,
+          "tileSize": 250,
+          "size": 250,
           "fallbackOnly": true
         },
         {
-          "tileSize": 512,
-          "size": 512
+          "tileSize": 750,
+          "size": 750
         },
         {
-          "tileSize": 512,
-          "size": 1024
-        },
-        {
-          "tileSize": 512,
-          "size": 2048
+          "tileSize": 750,
+          "size": 1500
         }
       ],
       "faceSize": 1500,
@@ -105,21 +97,17 @@ var APP_DATA = {
       "name": "Chodba - Střed",
       "levels": [
         {
-          "tileSize": 256,
-          "size": 256,
+          "tileSize": 250,
+          "size": 250,
           "fallbackOnly": true
         },
         {
-          "tileSize": 512,
-          "size": 512
+          "tileSize": 750,
+          "size": 750
         },
         {
-          "tileSize": 512,
-          "size": 1024
-        },
-        {
-          "tileSize": 512,
-          "size": 2048
+          "tileSize": 750,
+          "size": 1500
         }
       ],
       "faceSize": 1500,
@@ -161,21 +149,17 @@ var APP_DATA = {
       "name": "Koupelna",
       "levels": [
         {
-          "tileSize": 256,
-          "size": 256,
+          "tileSize": 250,
+          "size": 250,
           "fallbackOnly": true
         },
         {
-          "tileSize": 512,
-          "size": 512
+          "tileSize": 750,
+          "size": 750
         },
         {
-          "tileSize": 512,
-          "size": 1024
-        },
-        {
-          "tileSize": 512,
-          "size": 2048
+          "tileSize": 750,
+          "size": 1500
         }
       ],
       "faceSize": 1500,
@@ -199,21 +183,17 @@ var APP_DATA = {
       "name": "WC",
       "levels": [
         {
-          "tileSize": 256,
-          "size": 256,
+          "tileSize": 250,
+          "size": 250,
           "fallbackOnly": true
         },
         {
-          "tileSize": 512,
-          "size": 512
+          "tileSize": 750,
+          "size": 750
         },
         {
-          "tileSize": 512,
-          "size": 1024
-        },
-        {
-          "tileSize": 512,
-          "size": 2048
+          "tileSize": 750,
+          "size": 1500
         }
       ],
       "faceSize": 1500,
@@ -237,21 +217,17 @@ var APP_DATA = {
       "name": "Ložnice - Vstup",
       "levels": [
         {
-          "tileSize": 256,
-          "size": 256,
+          "tileSize": 250,
+          "size": 250,
           "fallbackOnly": true
         },
         {
-          "tileSize": 512,
-          "size": 512
+          "tileSize": 750,
+          "size": 750
         },
         {
-          "tileSize": 512,
-          "size": 1024
-        },
-        {
-          "tileSize": 512,
-          "size": 2048
+          "tileSize": 750,
+          "size": 1500
         }
       ],
       "faceSize": 1500,
@@ -281,21 +257,17 @@ var APP_DATA = {
       "name": "Ložnice - Střed",
       "levels": [
         {
-          "tileSize": 256,
-          "size": 256,
+          "tileSize": 250,
+          "size": 250,
           "fallbackOnly": true
         },
         {
-          "tileSize": 512,
-          "size": 512
+          "tileSize": 750,
+          "size": 750
         },
         {
-          "tileSize": 512,
-          "size": 1024
-        },
-        {
-          "tileSize": 512,
-          "size": 2048
+          "tileSize": 750,
+          "size": 1500
         }
       ],
       "faceSize": 1500,
@@ -325,21 +297,17 @@ var APP_DATA = {
       "name": "Dětský pokoj - Vstup",
       "levels": [
         {
-          "tileSize": 256,
-          "size": 256,
+          "tileSize": 250,
+          "size": 250,
           "fallbackOnly": true
         },
         {
-          "tileSize": 512,
-          "size": 512
+          "tileSize": 750,
+          "size": 750
         },
         {
-          "tileSize": 512,
-          "size": 1024
-        },
-        {
-          "tileSize": 512,
-          "size": 2048
+          "tileSize": 750,
+          "size": 1500
         }
       ],
       "faceSize": 1500,
@@ -369,21 +337,17 @@ var APP_DATA = {
       "name": "Dětský pokoj - Střed",
       "levels": [
         {
-          "tileSize": 256,
-          "size": 256,
+          "tileSize": 250,
+          "size": 250,
           "fallbackOnly": true
         },
         {
-          "tileSize": 512,
-          "size": 512
+          "tileSize": 750,
+          "size": 750
         },
         {
-          "tileSize": 512,
-          "size": 1024
-        },
-        {
-          "tileSize": 512,
-          "size": 2048
+          "tileSize": 750,
+          "size": 1500
         }
       ],
       "faceSize": 1500,
@@ -413,21 +377,17 @@ var APP_DATA = {
       "name": "Kuchyně",
       "levels": [
         {
-          "tileSize": 256,
-          "size": 256,
+          "tileSize": 250,
+          "size": 250,
           "fallbackOnly": true
         },
         {
-          "tileSize": 512,
-          "size": 512
+          "tileSize": 750,
+          "size": 750
         },
         {
-          "tileSize": 512,
-          "size": 1024
-        },
-        {
-          "tileSize": 512,
-          "size": 2048
+          "tileSize": 750,
+          "size": 1500
         }
       ],
       "faceSize": 1500,
@@ -457,21 +417,17 @@ var APP_DATA = {
       "name": "Obývák",
       "levels": [
         {
-          "tileSize": 256,
-          "size": 256,
+          "tileSize": 250,
+          "size": 250,
           "fallbackOnly": true
         },
         {
-          "tileSize": 512,
-          "size": 512
+          "tileSize": 750,
+          "size": 750
         },
         {
-          "tileSize": 512,
-          "size": 1024
-        },
-        {
-          "tileSize": 512,
-          "size": 2048
+          "tileSize": 750,
+          "size": 1500
         }
       ],
       "faceSize": 1500,

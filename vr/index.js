@@ -77,9 +77,9 @@
 
   // Create scenes.
   var scenes = data.scenes.map(function(data) {
-    var urlPrefix = "tiles";
+    var urlPrefix = "tiles-1500";
     var source = Marzipano.ImageUrlSource.fromString(
-      urlPrefix + "/" + data.id + "/{z}/{f}/{y}/{x}.jpg",
+      urlPrefix + "/" + data.id + "/{z}/{f}/{y}/{x}.webp",
       { cubeMapPreviewUrl: urlPrefix + "/" + data.id + "/preview.jpg",
         // Výchozí 4 dlaždice najednou jsou na mobilu pomalé.
         concurrency: 16 });
@@ -472,10 +472,10 @@
     }
     prefetched[sceneData.id] = true;
     sceneData.linkHotspots.forEach(function(hotspot) {
-      var path = 'tiles/' + hotspot.target + '/';
+      var path = 'tiles-1500/' + hotspot.target + '/';
       new Image().src = path + 'preview.jpg';
       ['f', 'b', 'l', 'r', 'u', 'd'].forEach(function(face) {
-        new Image().src = path + '1/' + face + '/0/0.jpg';
+        new Image().src = path + '1/' + face + '/0/0.webp';
       });
     });
   }
