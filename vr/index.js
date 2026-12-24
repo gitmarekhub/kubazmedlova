@@ -138,10 +138,55 @@
 
   // Prst v prohlídce jen otáčí pohledem, stránka pod ní se nehýbe.
   document.addEventListener('touchmove', function(event) {
-    if (event.cancelable) {
+    if (event.cancelable && !roomsElement.contains(event.target)) {
       event.preventDefault();
     }
   }, { passive: false });
+
+  // Místnosti na celé obrazovce (na stránce jsou tlačítka vedle prohlídky).
+  var roomsElement = document.createElement('div');
+  roomsElement.id = 'rooms';
+  var rooms = [
+    { name: 'Obývací pokoj', scenes: ['10-obvk'] },
+    { name: 'Kuchyně', scenes: ['9-kuchyn'] },
+    { name: 'Chodba', scenes: ['2-chodba---sted', '1-chodba'] },
+    { name: 'Ložnice', scenes: ['6-lonice---sted', '5-lonice---vstup'] },
+    { name: 'Dětský pokoj', scenes: ['8-dtsk-pokoj---sted', '7-dtsk-pokoj---vstup'] },
+    { name: 'Koupelna', scenes: ['3-koupelna'] },
+    { name: 'WC', scenes: ['4-wc'] },
+    { name: 'Vstup', scenes: ['0-vstup'] }
+  ];
+  rooms.forEach(function(room) {
+    room.button = document.createElement('button');
+    room.button.type = 'button';
+    room.button.textContent = room.name;
+    room.button.addEventListener('click', function() {
+      goToRoom(room.scenes[0]);
+    });
+    roomsElement.appendChild(room.button);
+  });
+  document.body.appendChild(roomsElement);
+
+  function updateRooms(id) {
+    rooms.forEach(function(room) {
+      var isCurrent = room.scenes.indexOf(id) !== -1;
+      room.button.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+      if (isCurrent) {
+        roomsElement.scrollLeft = room.button.offsetLeft -
+          (roomsElement.clientWidth - room.button.offsetWidth) / 2;
+      }
+    });
+  }
+
+  function setFullscreenState(open) {
+    fullscreenToggleElement.classList.toggle('enabled', open);
+    document.body.classList.toggle('is-fullscreen', open);
+    scenes.forEach(function(item) {
+      if (item.scene === viewer.scene()) {
+        updateRooms(item.data.id);
+      }
+    });
+  }
 
   fullscreenToggleElement.setAttribute('role', 'button');
   fullscreenToggleElement.setAttribute('aria-label', 'Celá obrazovka');
@@ -153,13 +198,7 @@
       screenfull.toggle();
     });
     screenfull.on('change', function() {
-      if (screenfull.isFullscreen) {
-        fullscreenToggleElement.classList.add('enabled');
-        document.body.classList.add('is-fullscreen');
-      } else {
-        fullscreenToggleElement.classList.remove('enabled');
-        document.body.classList.remove('is-fullscreen');
-      }
+      setFullscreenState(screenfull.isFullscreen);
     });
   } else if (window.parent !== window) {
     // iPhone celou obrazovku pro prvky stránky neumí, prohlídku přes celé okno
@@ -225,6 +264,7 @@
     startAutorotate();
     updateSceneName(scene);
     updateSceneList(scene);
+    updateRooms(scene.data.id);
     // Ohlásit stránce, ve které místnosti návštěvník je.
     if (window.parent !== window) {
       window.parent.postMessage({ vrScene: scene.data.id }, '*');
@@ -447,7 +487,7 @@
       goToRoom(event.data.vrGo);
     }
     if (typeof event.data.vrFull === 'boolean') {
-      fullscreenToggleElement.classList.toggle('enabled', event.data.vrFull);
+      setFullscreenState(event.data.vrFull);
     }
   });
 

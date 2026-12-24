@@ -858,3 +858,80 @@ body.view-control-buttons .viewControlButton {
   width: 24px;
   height: 24px;
 }
+
+/* Místnosti dole, jen na celé obrazovce */
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-latin-ext.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F;
+}
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+#rooms {
+  display: none;
+}
+
+.is-fullscreen #rooms {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 28px;
+  padding: 0 24px;
+  background-color: rgba(25, 25, 25, 0.75);
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+#rooms::-webkit-scrollbar {
+  display: none;
+}
+
+/* Vystředí řádek, a když se nevejde, jde posouvat od začátku */
+#rooms button:first-child {
+  margin-left: auto;
+}
+
+#rooms button:last-child {
+  margin-right: auto;
+}
+
+#rooms button {
+  flex: none;
+  height: 56px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font: 500 17px Archivo, Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#rooms button:hover {
+  color: #fff;
+}
+
+#rooms button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+#rooms button[aria-pressed="true"] {
+  color: #fff;
+  font-weight: 600;
+  border-bottom-color: #fff;
+}
