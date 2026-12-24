@@ -41,6 +41,15 @@
       ]
     },
     {
+      "source": "/img/web/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
       "source": "/vr/(.*)",
       "headers": [
         {
