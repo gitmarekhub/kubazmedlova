@@ -48,6 +48,11 @@
     document.body.classList.add('desktop');
   }
 
+  // Prohlídka vložená do webu (styly na konci style.css).
+  if (window.parent !== window) {
+    document.body.classList.add('embedded');
+  }
+
   // Detect whether we are on a touch device.
   document.body.classList.add('no-touch');
   window.addEventListener('touchstart', function() {
@@ -129,8 +134,10 @@
     screenfull.on('change', function() {
       if (screenfull.isFullscreen) {
         fullscreenToggleElement.classList.add('enabled');
+        document.body.classList.add('is-fullscreen');
       } else {
         fullscreenToggleElement.classList.remove('enabled');
+        document.body.classList.remove('is-fullscreen');
       }
     });
   } else {
@@ -141,7 +148,8 @@
   sceneListToggleElement.addEventListener('click', toggleSceneList);
 
   // Start with the scene list open on desktop.
-  if (!document.body.classList.contains('mobile')) {
+  // (na webu jsou tlačítka místností vedle prohlídky, tam zůstane zavřený)
+  if (!document.body.classList.contains('mobile') && window.parent === window) {
     showSceneList();
   }
 
@@ -182,13 +190,17 @@
     return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;');
   }
 
-  function switchScene(scene) {
+  function switchScene(scene, viewParameters) {
     stopAutorotate();
-    scene.view.setParameters(scene.data.initialViewParameters);
+    scene.view.setParameters(viewParameters || scene.data.initialViewParameters);
     scene.scene.switchTo();
     startAutorotate();
     updateSceneName(scene);
     updateSceneList(scene);
+    // Ohlásit stránce, ve které místnosti návštěvník je.
+    if (window.parent !== window) {
+      window.parent.postMessage({ vrScene: scene.data.id }, '*');
+    }
   }
 
   function updateSceneName(scene) {
@@ -386,7 +398,26 @@
     return null;
   }
 
+  // Úvodní místnost a směr pohledu. Obývák se otevírá pohledem do kuchyně
+  // (yaw = otočení v radiánech, 0 je pohled na terasu).
+  var START_ID = '10-obvk';
+  var START_VIEW = { yaw: 2.95, pitch: 0.03, fov: Math.PI/2 };
+
+  function goToRoom(id) {
+    var scene = findSceneById(id);
+    if (scene) {
+      switchScene(scene, id === START_ID ? START_VIEW : null);
+    }
+  }
+
+  // Tlačítka místností na stránce (js/vr.js).
+  window.addEventListener('message', function(event) {
+    if (event.source === window.parent && event.data && event.data.vrGo) {
+      goToRoom(event.data.vrGo);
+    }
+  });
+
   // Display the initial scene.
-  switchScene(scenes[0]);
+  goToRoom(START_ID);
 
 })();

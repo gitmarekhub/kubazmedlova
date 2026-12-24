@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stránka nenalezena | kubazmedlova</title>
+    <meta name="description" content="Tahle stránka neexistuje." />
+    <meta name="robots" content="noindex" />
+
+    <link rel="icon" type="image/png" href="/img/icon-web.png" />
+    <link rel="apple-touch-icon" href="/img/icon-web.png" />
+
+    <link
+      rel="preload"
+      href="/fonts/archivo-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/archivo-latin-ext.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/style.css" />
+
+  </head>
+
+  <body>
+    <header>
+      <div class="container header-inner">
+        <a href="/#uvod" class="logo">KUBAZMEDLOVA</a>
+
+        <nav class="menu" aria-label="Hlavní navigace">
+          <a href="/#uvod">Úvod</a>
+          <a href="/#projekty">Projekty</a>
+          <a href="/#vr">Virtuální prohlídka</a>
+          <a href="/#sluzby">Služby a&nbsp;ceny</a>
+          <a href="/#o-mne">O&nbsp;mně</a>
+          <a href="/#kontakt" class="cta">Kontakt</a>
+        </nav>
+
+        <button
+          class="hamburger"
+          type="button"
+          aria-label="Otevřít menu"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+        >
+          <svg class="icon-open" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"
+            />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M4.65 3.95a.5.5 0 0 0-.7.7L7.3 8l-3.35 3.35a.5.5 0 0 0 .7.7L8 8.7l3.35 3.35a.5.5 0 0 0 .7-.7L8.7 8l3.35-3.35a.5.5 0 0 0-.7-.7L8 7.3z"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <nav
+        class="menu fullscreen"
+        id="mobile-menu"
+        aria-label="Mobilní navigace"
+      >
+        <a href="/#uvod">Úvod</a>
+        <a href="/#projekty">Projekty</a>
+        <a href="/#vr">Virtuální prohlídka</a>
+        <a href="/#sluzby">Služby a&nbsp;ceny</a>
+        <a href="/#o-mne">O&nbsp;mně</a>
+        <a href="/#kontakt" class="cta">Kontakt</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="not-found">
+        <div class="container">
+          <h1>Tahle stránka neexistuje</h1>
+          <p class="lead">Odkaz je starý, nebo je v&nbsp;adrese překlep.</p>
+          <a href="/" class="cta-button">Přejít na úvod</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <small>© 2027 kubazmedlova - Jakub Marek</small>
+      </div>
+    </footer>
+
+    <script src="/js/navigation.js" defer></script>
+    <script src="/js/header.js" defer></script>
+  </body>
+</html>

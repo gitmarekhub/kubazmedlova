@@ -4,4 +4,24 @@
     <loc>https://kubazmedlova.cz/</loc>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://kubazmedlova.cz/projekty/hasicska-zbrojnice.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kubazmedlova.cz/projekty/centrum-viva.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kubazmedlova.cz/projekty/byt-3kk.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kubazmedlova.cz/projekty/byt-2kk.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kubazmedlova.cz/projekty/rekonstrukce-koupelny.html</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>

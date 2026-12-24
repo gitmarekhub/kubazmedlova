@@ -828,3 +828,20 @@ body.view-control-buttons .viewControlButton {
 .viewControlButton-6 {
   margin-left: 105px;
 }
+
+/* ===== VLOŽENO NA WEBU, MOBIL ===== */
+/* Místnosti se přepínají pod prohlídkou, vnitřní seznam je tu navíc */
+.embedded.mobile:not(.is-fullscreen) #sceneListToggle,
+.embedded.mobile:not(.is-fullscreen) #sceneList {
+  display: none;
+}
+
+.embedded.mobile:not(.is-fullscreen) #titleBar {
+  left: 0 !important;
+}
+
+/* Tah do strany otáčí pohledem, tah nahoru a dolů posouvá stránku */
+.embedded.mobile:not(.is-fullscreen) #pano,
+.embedded.mobile:not(.is-fullscreen) #pano * {
+  touch-action: pan-y !important;
+}

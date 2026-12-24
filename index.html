@@ -3,55 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      3D vizualizace architektury a interiérů | Jakub Marek | kubazmedlova
-    </title>
+    <title>3D vizualizace architektury a interiérů | Jakub Marek | kubazmedlova</title>
+    <meta name="description" content="Fotorealistické 3D vizualizace domů a interiérů pro architekty, developery a interiérové designéry. Virtuální prohlídky bytů a barevné půdorysy." />
+    <link rel="canonical" href="https://kubazmedlova.cz/" />
+
     <link rel="icon" type="image/png" href="img/icon-web.png" />
     <link rel="apple-touch-icon" href="img/icon-web.png" />
+
+    <link
+      rel="preload"
+      href="fonts/archivo-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/archivo-latin-ext.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="style.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.3/photoswipe.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.3/default-skin/default-skin.min.css"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
 
-    <!-- SWIPER CSS -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-    />
-
-    <meta
-      name="description"
-      content="Profesionální 3D vizualizace architektury, interiérů a virtuální prohlídky. Pomáhám developerům a architektům prodávat projekty ještě před realizací."
-    />
-
-    <meta
-      property="og:title"
-      content="3D vizualizace architektury | Jakub Marek"
-    />
-    <meta
-      property="og:description"
-      content="Profesionální 3D vizualizace interiérů, architektury a virtuální prohlídky."
-    />
+    <meta property="og:title" content="3D vizualizace architektury a interiérů | Jakub Marek | kubazmedlova" />
+    <meta property="og:description" content="Fotorealistické 3D vizualizace domů a interiérů pro architekty, developery a interiérové designéry. Virtuální prohlídky bytů a barevné půdorysy." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://kubazmedlova.cz/" />
-    <meta
-      property="og:image"
-      content="https://kubazmedlova.cz/img/og-cover.jpg"
-    />
-
-    <meta name="format-detection" content="telephone=no" />
-    <link rel="canonical" href="https://kubazmedlova.cz/" />
+    <meta property="og:image" content="https://kubazmedlova.cz/img/og-cover.jpg" />
   </head>
 
   <body>
@@ -63,24 +42,27 @@
           <a href="#uvod">Úvod</a>
           <a href="#projekty">Projekty</a>
           <a href="#vr">Virtuální prohlídka</a>
-          <a href="#o-mne">O mně</a>
+          <a href="#sluzby">Služby a&nbsp;ceny</a>
+          <a href="#o-mne">O&nbsp;mně</a>
           <a href="#kontakt" class="cta">Kontakt</a>
         </nav>
 
         <button
           class="hamburger"
+          type="button"
           aria-label="Otevřít menu"
           aria-controls="mobile-menu"
           aria-expanded="false"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 16 16"
-            aria-hidden="true"
-          >
+          <svg class="icon-open" viewBox="0 0 16 16" aria-hidden="true">
             <path
               fill-rule="evenodd"
               d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"
+            />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M4.65 3.95a.5.5 0 0 0-.7.7L7.3 8l-3.35 3.35a.5.5 0 0 0 .7.7L8 8.7l3.35 3.35a.5.5 0 0 0 .7-.7L8.7 8l3.35-3.35a.5.5 0 0 0-.7-.7L8 7.3z"
             />
           </svg>
         </button>
@@ -94,40 +76,91 @@
         <a href="#uvod">Úvod</a>
         <a href="#projekty">Projekty</a>
         <a href="#vr">Virtuální prohlídka</a>
-        <a href="#o-mne">O mně</a>
-        <a href="#kontakt">Kontakt</a>
+        <a href="#sluzby">Služby a&nbsp;ceny</a>
+        <a href="#o-mne">O&nbsp;mně</a>
+        <a href="#kontakt" class="cta">Kontakt</a>
       </nav>
     </header>
 
     <main>
       <section id="uvod">
-        <div class="hero">
-          <img
-            src="img/hero-img.webp"
-            alt="Architektonická vizualizace moderního interiéru"
-            class="hero-bg"
-            fetchpriority="high"
+        <div class="container hero-text">
+          <h1>Váš projekt hotový dřív, než se kopne do země.</h1>
+          <div>
+            <p class="lead">Fotorealistické vizualizace domů a&nbsp;interiérů.</p>
+            <p class="lead">
+              Architektům a&nbsp;projektantům pomohou&nbsp;s&nbsp;povolením stavby,
+              developerům s&nbsp;prodejem a&nbsp;interiérovým
+              designérům s&nbsp;prezentací klientovi.
+            </p>
+          </div>
+        </div>
+
+        <div class="compare">
+          <picture>
+            <source
+              type="image/avif"
+              srcset="
+                img/web/hero-line-800.avif 800w,
+                img/web/hero-line-1200.avif 1200w,
+                img/web/hero-line-1800.avif 1800w,
+                img/web/hero-line-2800.avif 2800w
+              "
+              sizes="100vw"
+            />
+            <img
+              src="img/web/hero-line-1800.webp"
+              srcset="
+                img/web/hero-line-1000.webp 1000w,
+                img/web/hero-line-1800.webp 1800w,
+                img/web/hero-line-2800.webp 2800w
+              "
+              sizes="100vw"
+              width="3500"
+              height="1969"
+              alt="Rodinný dům jako čárový výkres"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+          <picture>
+            <source
+              type="image/avif"
+              srcset="
+                img/web/hero-img-800.avif 800w,
+                img/web/hero-img-1200.avif 1200w,
+                img/web/hero-img-1600.avif 1600w,
+                img/web/hero-img-2560.avif 2560w
+              "
+              sizes="100vw"
+            />
+            <img
+              class="compare-render"
+              src="img/web/hero-img-1600.webp"
+              srcset="
+                img/web/hero-img-800.webp 800w,
+                img/web/hero-img-1600.webp 1600w,
+                img/web/hero-img-2560.webp 2560w
+              "
+              sizes="100vw"
+              width="3500"
+              height="1969"
+              alt="Tentýž rodinný dům jako hotová vizualizace"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            step="0.1"
+            value="50"
+            aria-label="Posunout mezi výkresem a vizualizací"
           />
-
-          <div class="hero-content">
-            <div class="container">
-              <div class="hero-text">
-                <h1 class="hero-title-left">3D VIZUALIZACE</h1>
-                <h1 class="hero-title-center">ARCHITEKTURY</h1>
-              </div>
-
-              <div class="hero-columns">
-                <div class="hero-col-left"></div>
-
-                <div class="hero-col-right">
-                  <h5>
-                    Prodám váš byt dřív, než ho postavíte.<br /><br />
-                    Vizualizace pro developery, architekty, interiérové
-                    designéry a projektanty. Tvořím video průlety, statické
-                    snímky a virtuální prohlídky.
-                  </h5>
-                </div>
-              </div>
+          <div class="compare-line" aria-hidden="true">
+            <div class="compare-knob">
+              <svg viewBox="0 0 30 18"><path d="M9 2 2 9l7 7M21 2l7 7-7 7" /></svg>
             </div>
           </div>
         </div>
@@ -137,640 +170,502 @@
         <div class="container">
           <h2>Projekty</h2>
 
-          <h6>
-            Vybrané projekty 3D vizualizací pro architekty, developery i
-            soukromé klienty. Zajímají vás projekty z komerčního nebo instore
-            segmentu, které nejsou veřejně dostupné? Neváhejte mě kontaktovat.
-          </h6>
-
-          <article class="project">
-            <h4>Hasičská Zbrojnice Brno</h4>
-
-            <h6 class="project-meta">
-              Exteriér · Brno-Holásky · Povolovací projekt · 2026 · A77
-              Architekti
-            </h6>
-
-            <div class="project-gallery">
-              <div class="project-static">
-                <div class="static-slide">
+          <div class="project-list">
+            <article class="project" id="hasicska-zbrojnice">
+              <a class="project-link" href="projekty/hasicska-zbrojnice.html">
+                <div class="project-cover">
                   <img
-                    src="img/HASIC_01.webp"
-                    alt="Hasičská zbrojnice Brno-Holásky – exteriérová vizualizace"
+                    src="img/web/HASIC_02-1600.webp"
+                    srcset="
+                      img/web/HASIC_02-800.webp 800w,
+                      img/web/HASIC_02-1600.webp 1600w,
+                      img/web/HASIC_02-2560.webp 2560w
+                    "
+                    sizes="80vw"
+                    width="6144"
+                    height="4608"
+                    alt="Hasičská zbrojnice s otevřenými vraty a vozem"
                     loading="lazy"
                     decoding="async"
-                    data-gallery="projekt-holasky"
                   />
                 </div>
-                <div class="static-slide">
+                <div class="project-text">
+                  <h3>Hasičská zbrojnice Brno</h3>
+                  <p>Exteriér, Brno-Holásky, 2026. Pro A77 Architekti.</p>
+                </div>
+              </a>
+            </article>
+
+            <article class="project" id="centrum-viva">
+              <a class="project-link" href="projekty/centrum-viva.html">
+                <div class="project-cover">
                   <img
-                    src="img/HASIC_02.webp"
-                    alt="Hasičská zbrojnice Brno-Holásky – exteriérová vizualizace"
+                    src="img/web/EX_01-1600.webp"
+                    srcset="
+                      img/web/EX_01-800.webp 800w,
+                      img/web/EX_01-1600.webp 1600w,
+                      img/web/EX_01-2560.webp 2560w
+                    "
+                    sizes="80vw"
+                    width="3000"
+                    height="2250"
+                    alt="Centrum VIVA, pohled na terasy a balkony bytů"
                     loading="lazy"
                     decoding="async"
-                    data-gallery="projekt-holasky"
                   />
                 </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project">
-            <h4>Bytové a komerční centrum VIVA</h4>
-
-            <h6 class="project-meta">
-              Interiér / Exteriér · Žďár nad Sázavou · Rezidenční a komerční
-              projekt · 2026 · Ateliér Fabík
-            </h6>
-
-
-            <div class="project-gallery">
-              <div class="project-swiper swiper">
-                <div class="swiper-wrapper">
-                  <div class="swiper-slide">
-                    <img
-                      src="img/EX_01.webp"
-                      alt="Exteriér bytového centra VIVA – vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-viva"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/EX_02.webp"
-                      alt="Exteriér bytového centra VIVA – vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-viva"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/EX_03.webp"
-                      alt="Exteriér bytového centra VIVA – vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-viva"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/H_01.webp"
-                      alt="Vstupní hala bytového centra VIVA – vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-viva"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/H_02.webp"
-                      alt="Vstupní hala bytového centra VIVA – vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-viva"
-                    />
-                  </div>
+                <div class="project-text">
+                  <h3>Bytové a&nbsp;komerční centrum VIVA</h3>
+                  <p>Exteriér a&nbsp;vstupní hala, Žďár nad Sázavou, 2026. Pro Ateliér Fabík.</p>
                 </div>
+              </a>
+            </article>
 
-                <button
-                  class="gallery-arrow prev swiper-button-prev"
-                  aria-label="Předchozí obrázek"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-                    <path
-                      d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0m3.5 7.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z"
-                    />
-                  </svg>
-                </button>
-
-                <button
-                  class="gallery-arrow next swiper-button-next"
-                  aria-label="Další obrázek"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-                    <path
-                      d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"
-                    />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <article class="project">
-            <h4>Moderní byt 3+KK</h4>
-
-            <h6 class="project-meta">
-              Interiér · Vysočina · Rezidenční developerský projekt · 2025 ·
-              Design interiéru Ing. Simona Avratová
-            </h6>
-
-
-            <div class="project-gallery">
-              <div class="project-swiper swiper">
-                <div class="swiper-wrapper">
-                  <div class="swiper-slide">
-                    <img
-                      src="img/2_3KK.webp"
-                      alt="Chodba moderního bytu 3+KK – interiérová vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-1"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/3_3KK.webp"
-                      alt="Koupelna v moderním bytě 3+KK – interiérová vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-1"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/4_3KK.webp"
-                      alt="Ložnice moderního bytu 3+KK – interiérová vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-1"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/5_3KK.webp"
-                      alt="Dětský pokoj v bytě 3+KK – interiérová vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-1"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/6_3KK.webp"
-                      alt="Kuchyňská linka v moderním bytě 3+KK – interiérová vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-1"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/7_3KK.webp"
-                      alt="Obývací pokoj moderního bytu 3+KK – interiérová vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-1"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/8_3KK.webp"
-                      alt="Kuchyně propojená s obývacím prostorem – byt 3+KK"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-1"
-                    />
-                  </div>
+            <article class="project half" id="byt-3kk">
+              <a class="project-link" href="projekty/byt-3kk.html">
+                <div class="project-cover">
+                  <img
+                    src="img/web/7_3KK-1600.webp"
+                    srcset="
+                      img/web/7_3KK-800.webp 800w,
+                      img/web/7_3KK-1600.webp 1600w,
+                      img/web/7_3KK-2560.webp 2560w
+                    "
+                    sizes="(max-width: 600px) 80vw, 40vw"
+                    width="3000"
+                    height="2250"
+                    alt="Kuchyňský ostrov a obývací pokoj bytu 3+kk"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
-
-                <button
-                  class="gallery-arrow prev swiper-button-prev"
-                  aria-label="Předchozí obrázek"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-                    <path
-                      d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0m3.5 7.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z"
-                    />
-                  </svg>
-                </button>
-
-                <button
-                  class="gallery-arrow next swiper-button-next"
-                  aria-label="Další obrázek"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-                    <path
-                      d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"
-                    />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <article class="project">
-            <h4>Moderní byt 2+KK</h4>
-
-            <h6 class="project-meta">
-              Interiér · Vysočina · Rezidenční developerský projekt · 2025 ·
-              Design interiéru Ing. Simona Avratová
-            </h6>
-
-
-            <div class="project-gallery">
-              <div class="project-swiper swiper">
-                <div class="swiper-wrapper">
-                  <div class="swiper-slide">
-                    <img
-                      src="img/1_2KK.webp"
-                      alt="Chodba moderního bytu 2+KK – interiérová vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-2"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/2_2KK.webp"
-                      alt="Šatna v bytě 2+KK – interiérová vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-2"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/3_2KK.webp"
-                      alt="Samostatné WC v bytě 2+KK – interiérová vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-2"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/4_2KK.webp"
-                      alt="Koupelna moderního bytu 2+KK – interiérová vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-2"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/5_2KK.webp"
-                      alt="Ložnice v moderním bytě 2+KK – interiérová vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-2"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/6_2KK.webp"
-                      alt="Obývací pokoj s kuchyní – byt 2+KK"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-2"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/7_2KK.webp"
-                      alt="Kuchyně v moderním bytě 2+KK – interiérová vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-2"
-                    />
-                  </div>
+                <div class="project-text">
+                  <h3>Moderní byt 3+kk</h3>
+                  <p>Interiér, Vysočina, 2026. Design Ing. Simona Avratová.</p>
                 </div>
+              </a>
+            </article>
 
-                <button
-                  class="gallery-arrow prev swiper-button-prev"
-                  aria-label="Předchozí obrázek"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-                    <path
-                      d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0m3.5 7.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z"
-                    />
-                  </svg>
-                </button>
-
-                <button
-                  class="gallery-arrow next swiper-button-next"
-                  aria-label="Další obrázek"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-                    <path
-                      d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"
-                    />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <article class="project">
-            <h4>Rekonstrukce koupelny</h4>
-
-            <h6 class="project-meta">
-              Interiér · Morava · Privátní rezidenční projekt · 2024 · Návrh i
-              realizace
-            </h6>
-
-
-            <div class="project-gallery">
-              <div class="project-swiper swiper">
-                <div class="swiper-wrapper">
-                  <div class="swiper-slide">
-                    <img
-                      src="img/2_KOUPELNA.webp"
-                      alt="Moderní koupelna – interiérová vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-3"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/1_KOUPELNA.webp"
-                      alt="Detail koupelny s umyvadlem – interiérová vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-3"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/7_KOUPELNA.webp"
-                      alt="Sprchový kout v moderní koupelně – vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-3"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/4_KOUPELNA.webp"
-                      alt="Koupelnový nábytek na míru – interiérová vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-3"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/5_KOUPELNA.webp"
-                      alt="Detail obkladů v koupelně – interiérová vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-3"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/8_KOUPELNA.webp"
-                      alt="Celkový pohled na moderní koupelnu – vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-3"
-                    />
-                  </div>
-                  <div class="swiper-slide">
-                    <img
-                      src="img/6_KOUPELNA.webp"
-                      alt="Atmosféra moderní koupelny – interiérová vizualizace"
-                      loading="lazy"
-                      decoding="async"
-                      data-gallery="projekt-3"
-                    />
-                  </div>
+            <article class="project half" id="byt-2kk">
+              <a class="project-link" href="projekty/byt-2kk.html">
+                <div class="project-cover">
+                  <img
+                    src="img/web/7_2KK-1600.webp"
+                    srcset="
+                      img/web/7_2KK-800.webp 800w,
+                      img/web/7_2KK-1600.webp 1600w,
+                      img/web/7_2KK-2560.webp 2560w
+                    "
+                    sizes="(max-width: 600px) 80vw, 40vw"
+                    width="3000"
+                    height="2250"
+                    alt="Obývací pokoj s jídelnou bytu 2+kk"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
+                <div class="project-text">
+                  <h3>Moderní byt 2+kk</h3>
+                  <p>Interiér, Vysočina, 2026. Design Ing. Simona Avratová.</p>
+                </div>
+              </a>
+            </article>
 
-                <button
-                  class="gallery-arrow prev swiper-button-prev"
-                  aria-label="Předchozí obrázek"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-                    <path
-                      d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0m3.5 7.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z"
-                    />
-                  </svg>
-                </button>
-
-                <button
-                  class="gallery-arrow next swiper-button-next"
-                  aria-label="Další obrázek"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-                    <path
-                      d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"
-                    />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </article>
+            <article class="project" id="rekonstrukce-koupelny">
+              <a class="project-link" href="projekty/rekonstrukce-koupelny.html">
+                <div class="project-cover">
+                  <img
+                    src="img/web/8_KOUPELNA-1400.webp"
+                    srcset="
+                      img/web/8_KOUPELNA-800.webp 800w,
+                      img/web/8_KOUPELNA-1400.webp 1400w
+                    "
+                    sizes="27vw"
+                    width="1440"
+                    height="2560"
+                    alt="Volně stojící vana"
+                    style="--r: 0.5625"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <img
+                    src="img/web/1_KOUPELNA-1400.webp"
+                    srcset="
+                      img/web/1_KOUPELNA-800.webp 800w,
+                      img/web/1_KOUPELNA-1400.webp 1400w
+                    "
+                    sizes="27vw"
+                    width="1440"
+                    height="2560"
+                    alt="Celkový pohled do koupelny"
+                    style="--r: 0.5625"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <img
+                    src="img/web/5_KOUPELNA-1400.webp"
+                    srcset="
+                      img/web/5_KOUPELNA-800.webp 800w,
+                      img/web/5_KOUPELNA-1400.webp 1400w
+                    "
+                    sizes="27vw"
+                    width="1440"
+                    height="2560"
+                    alt="Dvojumyvadlo na dřevěné skříňce"
+                    style="--r: 0.5625"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="project-text">
+                  <h3>Rekonstrukce koupelny</h3>
+                  <p>Interiér, Morava, 2025. Návrh i&nbsp;realizace.</p>
+                </div>
+              </a>
+            </article>
+          </div>
         </div>
       </section>
 
       <section id="vr">
         <div class="container">
-          <h2>Virtuální prohlídka</h2>
-          <h6>
-            Virtuální prohlídka je nejbližší možná forma prezentace budoucího
-            bytu. Zájemce se může procházet prostorem, pochopit dispozici,
-            měřítko i atmosféru interiéru ještě před stavbou.
-            <br /><br />
-            Vyzkoušejte si ji sami níže.
-          </h6>
-
-          <div class="vr-wrapper">
-            <iframe src="vr/index.html" loading="lazy" allowfullscreen></iframe>
+          <div class="section-head">
+            <h2>Projděte si byt, který ještě nestojí</h2>
+            <p>
+              Zájemce pochopí dispozici, měřítko i&nbsp;atmosféru bez čtení půdorysu.
+              Vyberte místnost, nebo se bytem projděte sami.
+            </p>
           </div>
-          <div class="vr-cta">
-            <h5>Máte zájem o virtuální prohlídku vašeho projektu?</h5>
-            <a href="#kontakt" class="cta-button">Kontaktujte mě</a>
+
+          <div class="vr-layout">
+            <div class="vr-rooms" role="group" aria-label="Místnosti">
+              <button
+                type="button"
+                data-scene="10-obvk"
+                aria-pressed="true"
+              >
+                Obývací pokoj
+              </button>
+              <button
+                type="button"
+                data-scene="9-kuchyn"
+                aria-pressed="false"
+              >
+                Kuchyně
+              </button>
+              <button
+                type="button"
+                data-scene="2-chodba---sted"
+                data-also="1-chodba"
+                aria-pressed="false"
+              >
+                Chodba
+              </button>
+              <button
+                type="button"
+                data-scene="6-lonice---sted"
+                data-also="5-lonice---vstup"
+                aria-pressed="false"
+              >
+                Ložnice
+              </button>
+              <button
+                type="button"
+                data-scene="8-dtsk-pokoj---sted"
+                data-also="7-dtsk-pokoj---vstup"
+                aria-pressed="false"
+              >
+                Dětský pokoj
+              </button>
+              <button
+                type="button"
+                data-scene="3-koupelna"
+                aria-pressed="false"
+              >
+                Koupelna
+              </button>
+              <button
+                type="button"
+                data-scene="4-wc"
+                aria-pressed="false"
+              >
+                WC
+              </button>
+              <button
+                type="button"
+                data-scene="0-vstup"
+                aria-pressed="false"
+              >
+                Vstup
+              </button>
+            </div>
+            <div class="vr-wrapper">
+              <iframe
+                data-src="vr/index.html"
+                title="Virtuální prohlídka bytu 3+kk"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sluzby">
+        <div class="container">
+          <h2>Služby a&nbsp;ceny</h2>
+
+          <div class="price-list">
+            <div class="price-row">
+              <h3>Interiér</h3>
+              <p>
+                Fotorealistické rendery místností. Pokud budete chtít, použiji
+                skutečné produkty, které se dají koupit.
+              </p>
+              <p class="price">
+                4&nbsp;000&nbsp;Kč za render
+                <span>minimálně 2 pohledy</span>
+              </p>
+            </div>
+
+            <div class="price-row">
+              <h3>Exteriér</h3>
+              <p>
+                Fotorealistické rendery budov pro povolovací projekt, prodej
+                i&nbsp;prezentaci klientovi.
+              </p>
+              <p class="price">
+                od 8&nbsp;000&nbsp;Kč za render
+                <span>minimálně 2 pohledy</span>
+              </p>
+            </div>
+
+            <div class="price-row">
+              <h3>Virtuální prohlídka</h3>
+              <p>
+                Celý byt v&nbsp;prohlížeči na počítači i&nbsp;v&nbsp;mobilu, včetně koupelny,
+                chodby a&nbsp;záchodu nebo šatny.
+              </p>
+              <p class="price">
+                od 20&nbsp;000&nbsp;Kč za byt 2+kk
+                <span>větší byty podle náročnosti</span>
+              </p>
+            </div>
+
+            <div class="price-row">
+              <h3>Barevný půdorys</h3>
+              <p>
+                Půdorys bytu včetně vybavení. Dělám ho k&nbsp;interiérům, které pro
+                vás renderuji.
+              </p>
+              <p class="price">6&nbsp;000&nbsp;Kč za půdorys</p>
+            </div>
+          </div>
+          <p class="price-vat">
+            Ceny na webu jsou orientační. Cena, na které se domluvíme e-mailem,
+            je konečná. Změní se jen tehdy, když se zvětší rozsah, a&nbsp;na to vás
+            předem upozorním. Nejsem plátce DPH.
+          </p>
+
+          <div class="price-notes">
+            <div>
+              <h3>V&nbsp;ceně jsou 2 revize</h3>
+              <ul>
+                <li>úprava barev</li>
+                <li>úprava materiálů</li>
+                <li>změna světla a&nbsp;nálady</li>
+                <li>odstranění drobností</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Vícepráce</h3>
+              <ul>
+                <li>přidání dalšího pohledu</li>
+                <li>změna materiálů na většině renderu</li>
+                <li>nové vybavení nebo prvky budovy</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Co dostanete</h3>
+              <ul>
+                <li>náhledy v&nbsp;JPG, většinou ve Full HD</li>
+                <li>finální PNG v&nbsp;plné kvalitě, 4K nebo 8K podle potřeby</li>
+                <li>optimalizovaný formát pro web, 2K nebo 4K podle zadání</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
       <section id="o-mne">
-        <div class="container">
-          <h2>Kdo jsem, co dělám a proč to funguje?</h2>
-
-          <h6 class="section-intro">
-            3D vizualizace interiérů a exteriérů • Virtuální prohlídky • Video
-            průlety • Postprodukce &amp; optimalizace
-          </h6>
-
-          <div class="about-grid">
-            <!-- LEVÝ SLOUPEC – FOTO -->
-            <div class="about-photo">
-              <img
-                src="img/portrait.webp"
-                alt="Portrét 3D designéra Jakuba Marka"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-
-            <!-- PRAVÝ SLOUPEC – TEXT -->
-            <div class="about-content">
-              <div class="about-box">
-                <h5>O mně &amp; mé práci</h5>
-                <h6>
-                  Jsem 3D designér zaměřený na vizualizaci architektury a
-                  interiérů. Pomáhám developerům, architektům a designérům
-                  prezentovat projekty tak, aby se lépe prodávaly ještě před
-                  realizací.
-                </h6>
-              </div>
-
-              <div class="about-box">
-                <h5>Jak pracuji</h5>
-                <h6>
-                  Dodávám vizualizace rychle a v dohodnutém termínu – pracuji
-                  jak z volné představy, tak z milimetrově přesných CAD výkresů.
-                </h6>
-              </div>
-
-              <div class="about-box">
-                <h5>Co mohu nabídnout</h5>
-                <h6>
-                  Ve scénách používám reálně existující produkty od světových
-                  značek – zvyšuje to realismus a klientům pomáhá lépe odhadnout
-                  výslednou cenu realizace.
-                </h6>
-              </div>
-            </div>
+        <div class="container about-grid">
+          <div class="about-photo">
+            <img
+              src="img/web/portrait-1400.webp"
+              srcset="
+                img/web/portrait-800.webp 800w,
+                img/web/portrait-1400.webp 1400w
+              "
+              sizes="(max-width: 990px) 80vw, 28vw"
+              width="1696"
+              height="2168"
+              alt="Jakub Marek"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
+          <div class="about-content">
+            <h2>Jsem Jakub a&nbsp;celé to dělám sám</h2>
+            <p class="lead">
+              Jsem 3D designér zaměřený na architekturu a&nbsp;interiéry. Pomáhám
+              architektům, developerům a&nbsp;designérům ukázat projekt tak, aby mu
+              klient rozuměl ještě před realizací.
+            </p>
+
+            <h3>Jak pracuji</h3>
+            <p>
+              Stačí mi volná představa i&nbsp;milimetrově přesný výkres CAD. Všechno
+              řešíte přímo se mnou a&nbsp;rendery dodávám v&nbsp;dohodnutém termínu.
+              Pracuji v&nbsp;Blenderu, zdrojové soubory nepředávám. Nedělám technickou
+              dokumentaci, řezy budovou ani technické detaily.
+            </p>
+
+            <h3>Termín a&nbsp;platba</h3>
+            <p>
+              První rendery obvykle zaberou asi dva týdny. Celá zakázka může
+              trvat déle, záleží na rozsahu, a&nbsp;termín si domluvíme předem.
+              U&nbsp;nových klientů beru zálohu 50&nbsp;%, zbytek zaplatíte po
+              dokončení.
+            </p>
+          </div>
+          <p class="business-info">
+            <span>IČO 21642559</span>
+            <span>Sídlo Medlov 31, 664&nbsp;66</span>
+            <span>Fyzická osoba zapsaná v&nbsp;živnostenském rejstříku</span>
+          </p>
         </div>
       </section>
 
       <section id="kontakt">
         <div class="container">
-          <!-- oddělovací čára -->
-          <div class="section-divider"></div>
-
           <div class="contact-grid">
-            <!-- LEVÁ STRANA -->
             <div class="contact-left">
-              <h4>
-                Máte zájem o konzultaci, nebo nezávaznou cenovou nabídku?
-                Napište mi.
-              </h4>
-
+              <h2>Máte projekt? Ozvěte se</h2>
+              <p class="lead">
+                Stačí výkres, skica, fotka nebo jen nápad. Napište mi, co
+                potřebujete, a&nbsp;podklady klidně pošlete rovnou na e-mail.
+              </p>
               <div class="contact-info">
-                <div class="contact-item">
-                  <h5>Mail:</h5>
-                  <h6>
-                    <a
-                      href="mailto:kubazmedlova@seznam.cz"
-                      class="contact-mail"
-                    >
-                      kubazmedlova@seznam.cz
-                    </a>
-                  </h6>
-                </div>
-
-                <div class="contact-item">
-                  <h5>Tel:</h5>
-                  <h6>+420 725 554 553</h6>
-                </div>
+                <a href="mailto:info@kubazmedlova.cz">info@kubazmedlova.cz</a>
+                <a href="tel:+420725554553">+420&nbsp;725&nbsp;554&nbsp;553</a>
               </div>
             </div>
 
-            <!-- PRAVÁ STRANA -->
-            <div class="contact-right">
-              <form
-                class="contact-form"
-                id="contact-form"
-                novalidate
-                aria-describedby="form-success"
-              >
-                <!-- honeypot -->
-                <input
-                  type="text"
-                  name="company"
-                  tabindex="-1"
-                  autocomplete="off"
-                  aria-hidden="true"
-                />
+            <form class="contact-form" id="contact-form" novalidate>
+              <!-- honeypot -->
+              <input
+                type="text"
+                name="kontrola"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+              />
 
+              <div class="field">
+                <label for="field-name">Jméno</label>
                 <input
                   type="text"
+                  id="field-name"
                   name="name"
-                  placeholder="Jméno"
                   autocomplete="name"
+                  aria-describedby="error-name"
                   required
                 />
+                <p class="field-error" id="error-name" aria-live="polite"></p>
+              </div>
 
+              <div class="field">
+                <label for="field-email">E-mail</label>
                 <input
                   type="email"
+                  id="field-email"
                   name="email"
-                  placeholder="Email"
                   autocomplete="email"
+                  aria-describedby="error-email"
                   required
                 />
+                <p class="field-error" id="error-email" aria-live="polite"></p>
+              </div>
 
+              <div class="field">
+                <label for="field-message">O&nbsp;jaký projekt jde?</label>
                 <textarea
+                  id="field-message"
                   name="message"
                   rows="5"
-                  placeholder="Zpráva"
-                  autocomplete="off"
+                  aria-describedby="error-message"
                   required
                 ></textarea>
+                <p class="field-error" id="error-message" aria-live="polite"></p>
+              </div>
 
-                <!-- ⬅️ BUTTON MÍSTO A -->
-                <button type="submit" class="cta-button">Odeslat zprávu</button>
+              <button type="submit" class="cta-button">Odeslat zprávu</button>
+              <p class="form-privacy">
+                Jméno a&nbsp;e-mail použiji jen k&nbsp;tomu, abych vám odpověděl.
+              </p>
 
-                <!-- success message -->
-                <div class="form-success" id="form-success" aria-live="polite">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 16 16"
-                    class="success-icon"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"
-                    />
-                  </svg>
-                  <p>Vaše zpráva byla úspěšně odeslána.</p>
-                </div>
-              </form>
-            </div>
+              <p class="form-success" role="status">
+                Zpráva je odeslaná, brzy se ozvu.
+              </p>
+              <p class="form-fail" role="alert">
+                Zprávu se nepodařilo odeslat. Zkuste to znovu, nebo mi napište
+                na info@kubazmedlova.cz.
+              </p>
+            </form>
           </div>
+
+          <div class="cooperation">
+            <h3>Jak probíhá spolupráce</h3>
+            <ol class="process">
+              <li>
+                <strong>První schůzka</strong>
+                <p>
+                  Projdeme vaše podklady a&nbsp;domluvíme se na přibližné ceně
+                  a&nbsp;termínu.
+                </p>
+              </li>
+              <li>
+                <strong>První rendery</strong>
+                <p>
+                  Pošlu vám první verzi renderů a&nbsp;vy mi k&nbsp;ní napíšete, co chcete
+                  změnit.
+                </p>
+              </li>
+              <li>
+                <strong>Potvrzení rozsahu</strong>
+                <p>
+                  Ujasníme si, co všechno je potřeba, a&nbsp;případně podle toho
+                  upravím cenu. Teprve pak pokračuji.
+                </p>
+              </li>
+              <li>
+                <strong>První revize</strong>
+                <p>
+                  Zapracuji vaše připomínky a&nbsp;pošlu upravené rendery.
+                </p>
+              </li>
+              <li>
+                <strong>Druhá revize</strong>
+                <p>
+                  Doladíme poslední detaily a&nbsp;předám finální soubory. Pak je
+                  hotovo, nebo se domluvíme, co dál.
+                </p>
+              </li>
+            </ol>
+          </div>
+
           <div class="contact-socials">
-            <a
-              href="https://www.facebook.com/profile.php?id=61559583764573"
-              target="_blank"
-              rel="noopener"
-            >
-              <p>Facebook</p>
-            </a>
-
-            <a
-              href="https://jakubmarek57.artstation.com/"
-              target="_blank"
-              rel="noopener"
-            >
-              <p>Art Station</p>
-            </a>
-
-            <a
-              href="https://www.instagram.com/kubazmedlova/#"
-              target="_blank"
-              rel="noopener"
-            >
-              <p>Instagram</p>
-            </a>
-
-            <a
-              href="https://www.behance.net/kubazmedlova"
-              target="_blank"
-              rel="noopener"
-            >
-              <p>Behance</p>
-            </a>
-
-            <a href="https://kubazmedlova.com/" target="_blank" rel="noopener">
-              <p>Osobní Portfólio</p>
-            </a>
+            <a href="https://www.behance.net/kubazmedlova" target="_blank" rel="noopener">Behance</a>
+            <a href="https://kubazmedlova.com/" target="_blank" rel="noopener">Osobní portfolio</a>
           </div>
         </div>
       </section>
@@ -778,78 +673,15 @@
 
     <footer>
       <div class="container">
-        <small>© 2026 kubazmedlova - Jakub Marek</small>
+        <small>© 2027 kubazmedlova - Jakub Marek</small>
       </div>
     </footer>
 
-    <script
-      src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"
-      defer
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"
-      defer
-    ></script>
-
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.3/photoswipe.min.js"
-      defer
-    ></script>
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.3/photoswipe-ui-default.min.js"
-      defer
-    ></script>
-    <script src="js/carousel.js" defer></script>
+    <script src="js/vendor/emailjs.min.js" defer></script>
+    <script src="js/slider.js" defer></script>
+    <script src="js/vr.js" defer></script>
     <script src="js/navigation.js" defer></script>
     <script src="js/header.js" defer></script>
     <script src="js/form.js" defer></script>
-
-    <!-- PhotoSwipe DOM -->
-    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
-      <div class="pswp__bg"></div>
-      <div class="pswp__scroll-wrap">
-        <div class="pswp__container">
-          <div class="pswp__item"></div>
-          <div class="pswp__item"></div>
-          <div class="pswp__item"></div>
-        </div>
-        <div class="pswp__ui pswp__ui--hidden">
-          <div class="pswp__top-bar">
-            <div class="pswp__counter"></div>
-            <button
-              class="pswp__button pswp__button--close"
-              title="Zavřít (Esc)"
-            ></button>
-            <button
-              class="pswp__button pswp__button--zoom"
-              title="Zoom in/out"
-            ></button>
-            <div class="pswp__preloader">
-              <div class="pswp__preloader__icn">
-                <div class="pswp__preloader__cut">
-                  <div class="pswp__preloader__donut"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap"
-          >
-            <div class="pswp__share-tooltip"></div>
-          </div>
-          <button
-            class="pswp__button pswp__button--arrow--left"
-            title="Předchozí"
-          ></button>
-          <button
-            class="pswp__button pswp__button--arrow--right"
-            title="Další"
-          ></button>
-          <div class="pswp__caption">
-            <div class="pswp__caption__center"></div>
-          </div>
-        </div>
-      </div>
-    </div>
   </body>
 </html>
