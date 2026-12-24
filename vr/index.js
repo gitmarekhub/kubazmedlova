@@ -80,7 +80,9 @@
     var urlPrefix = "tiles";
     var source = Marzipano.ImageUrlSource.fromString(
       urlPrefix + "/" + data.id + "/{z}/{f}/{y}/{x}.jpg",
-      { cubeMapPreviewUrl: urlPrefix + "/" + data.id + "/preview.jpg" });
+      { cubeMapPreviewUrl: urlPrefix + "/" + data.id + "/preview.jpg",
+        // Výchozí 4 dlaždice najednou jsou na mobilu pomalé.
+        concurrency: 16 });
     var geometry = new Marzipano.CubeGeometry(data.levels);
 
     var limiter = Marzipano.RectilinearView.limit.traditional(data.faceSize, 100*Math.PI/180, 120*Math.PI/180);
@@ -90,7 +92,8 @@
       source: source,
       geometry: geometry,
       view: view,
-      pinFirstLevel: true
+      // Náhledy ostatních místností by zdržovaly tu první (viz prefetchNeighbours).
+      pinFirstLevel: false
     });
 
     // Create link hotspots.
@@ -125,6 +128,24 @@
   // Set handler for autorotate toggle.
   autorotateToggleElement.addEventListener('click', toggleAutorotate);
 
+  // Jakmile návštěvník sáhne na prohlídku, sama se už otáčet nezačne.
+  ['mousedown', 'touchstart'].forEach(function(type) {
+    panoElement.addEventListener(type, function() {
+      autorotateToggleElement.classList.remove('enabled');
+      stopAutorotate();
+    }, { passive: true });
+  });
+
+  // Prst v prohlídce jen otáčí pohledem, stránka pod ní se nehýbe.
+  document.addEventListener('touchmove', function(event) {
+    if (event.cancelable) {
+      event.preventDefault();
+    }
+  }, { passive: false });
+
+  fullscreenToggleElement.setAttribute('role', 'button');
+  fullscreenToggleElement.setAttribute('aria-label', 'Celá obrazovka');
+
   // Set up fullscreen mode, if supported.
   if (screenfull.enabled && data.settings.fullscreenButton) {
     document.body.classList.add('fullscreen-enabled');
@@ -139,6 +160,13 @@
         fullscreenToggleElement.classList.remove('enabled');
         document.body.classList.remove('is-fullscreen');
       }
+    });
+  } else if (window.parent !== window) {
+    // iPhone celou obrazovku pro prvky stránky neumí, prohlídku přes celé okno
+    // roztáhne stránka (js/vr.js).
+    document.body.classList.add('fullscreen-enabled');
+    fullscreenToggleElement.addEventListener('click', function() {
+      window.parent.postMessage({ vrFull: 'toggle' }, '*');
     });
   } else {
     document.body.classList.add('fullscreen-disabled');
@@ -410,12 +438,47 @@
     }
   }
 
-  // Tlačítka místností na stránce (js/vr.js).
+  // Zprávy ze stránky (js/vr.js): tlačítka místností a roztažení na celé okno.
   window.addEventListener('message', function(event) {
-    if (event.source === window.parent && event.data && event.data.vrGo) {
+    if (event.source !== window.parent || !event.data) {
+      return;
+    }
+    if (event.data.vrGo) {
       goToRoom(event.data.vrGo);
     }
+    if (typeof event.data.vrFull === 'boolean') {
+      fullscreenToggleElement.classList.toggle('enabled', event.data.vrFull);
+    }
   });
+
+  // Až je místnost celá ostrá, stáhnou se dopředu náhledy sousedních,
+  // aby přechod do nich nezačínal prázdnou plochou.
+  var prefetched = {};
+  viewer.stage().addEventListener('renderComplete', function(stable) {
+    var current = viewer.scene();
+    if (!stable || !current) {
+      return;
+    }
+    scenes.forEach(function(item) {
+      if (item.scene === current) {
+        prefetchNeighbours(item.data);
+      }
+    });
+  });
+
+  function prefetchNeighbours(sceneData) {
+    if (prefetched[sceneData.id]) {
+      return;
+    }
+    prefetched[sceneData.id] = true;
+    sceneData.linkHotspots.forEach(function(hotspot) {
+      var path = 'tiles/' + hotspot.target + '/';
+      new Image().src = path + 'preview.jpg';
+      ['f', 'b', 'l', 'r', 'u', 'd'].forEach(function(face) {
+        new Image().src = path + '1/' + face + '/0/0.jpg';
+      });
+    });
+  }
 
   // Display the initial scene.
   goToRoom(START_ID);

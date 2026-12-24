@@ -430,6 +430,14 @@ section {
   gap: var(--gap);
 }
 
+.project-cover picture {
+  display: contents;
+}
+
+.project-cover source {
+  display: none;
+}
+
 .project-cover img {
   flex: var(--r, 1) 1 0;
   min-width: 0;
@@ -537,6 +545,18 @@ section {
   height: 100%;
   border: 0;
   display: block;
+}
+
+/* Náhrada celé obrazovky na iPhonu */
+.vr-wrapper.is-full iframe {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  z-index: 2000;
+}
+
+body.vr-open {
+  overflow: hidden;
 }
 
 /* ===== SLUŽBY A CENY ===== */
@@ -1068,7 +1088,10 @@ footer .container {
 
   .vr-wrapper {
     order: -1; /* místnosti pod prohlídkou */
-    height: 56svh;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    max-height: 75svh; /* nad a pod prohlídkou zbyde místo na posouvání stránky */
   }
 
   .price-row,

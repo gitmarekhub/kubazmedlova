@@ -31,9 +31,29 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Celá obrazovka na iPhonu: prohlídka se roztáhne přes celé okno
+  const wrapper = frame.parentElement;
+
+  function setFull(open) {
+    wrapper.classList.toggle("is-full", open);
+    document.body.classList.toggle("vr-open", open);
+    frame.contentWindow.postMessage({ vrFull: open }, "*");
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && wrapper.classList.contains("is-full")) {
+      setFull(false);
+    }
+  });
+
   // Prohlídka hlásí, kde se návštěvník právě nachází
   window.addEventListener("message", (e) => {
-    if (e.source !== frame.contentWindow || !e.data || !e.data.vrScene) return;
+    if (e.source !== frame.contentWindow || !e.data) return;
+    if (e.data.vrFull === "toggle") {
+      setFull(!wrapper.classList.contains("is-full"));
+      return;
+    }
+    if (!e.data.vrScene) return;
     buttons.forEach((button) => {
       const scenes = (button.dataset.also || "").split(" ");
       const isCurrent =

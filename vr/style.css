@@ -829,19 +829,32 @@ body.view-control-buttons .viewControlButton {
   margin-left: 105px;
 }
 
-/* ===== VLOŽENO NA WEBU, MOBIL ===== */
-/* Místnosti se přepínají pod prohlídkou, vnitřní seznam je tu navíc */
-.embedded.mobile:not(.is-fullscreen) #sceneListToggle,
-.embedded.mobile:not(.is-fullscreen) #sceneList {
+/* ===== VLOŽENO NA WEBU ===== */
+/* Místnosti se přepínají na stránce, v prohlídce zůstává jen celá obrazovka */
+.embedded #titleBar,
+.embedded #sceneList,
+.embedded #sceneListToggle,
+.embedded #autorotateToggle {
   display: none;
 }
 
-.embedded.mobile:not(.is-fullscreen) #titleBar {
-  left: 0 !important;
+.embedded #pano,
+.embedded #pano * {
+  touch-action: none !important;
 }
 
-/* Tah do strany otáčí pohledem, tah nahoru a dolů posouvá stránku */
-.embedded.mobile:not(.is-fullscreen) #pano,
-.embedded.mobile:not(.is-fullscreen) #pano * {
-  touch-action: pan-y !important;
+.embedded.fullscreen-enabled #fullscreenToggle {
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(25, 25, 25, 0.75);
+}
+
+.embedded.fullscreen-enabled #fullscreenToggle .icon {
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
 }
