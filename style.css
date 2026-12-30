@@ -612,7 +612,7 @@ body.vr-open {
 /* ===== O MNĚ ===== */
 
 #o-mne {
-  padding: 0 0 var(--head-space);
+  padding: 0 0 var(--line-space);
 }
 
 .about-grid {
@@ -636,17 +636,6 @@ body.vr-open {
 
 .about-content h3 {
   margin: 2.2rem 0 0.6rem;
-}
-
-.business-info {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: center;
-}
-
-.business-info span + span::before {
-  content: "•";
-  margin-inline: 1rem;
 }
 
 /* ===== TLAČÍTKA ===== */
@@ -990,10 +979,22 @@ footer {
 }
 
 footer .container {
-  min-height: 74px;
+  padding-block: 1.6rem;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.business-info {
+  display: flex;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.business-info span + span::before {
+  content: "•";
+  margin-inline: 0.8rem;
 }
 
 /* ===== RESPONSIVE ===== */
@@ -1098,8 +1099,6 @@ footer .container {
   /* Na mobilu tři řádky pod sebou, bez teček */
   .business-info {
     flex-direction: column;
-    align-items: center;
-    text-align: center;
   }
 
   .business-info span + span::before {
