@@ -11,7 +11,7 @@ window.VR_TOURS = {
       { name: "Kuchyně", scenes: ["9-kuchyn"] },
       { name: "Chodba", scenes: ["2-chodba---sted", "1-chodba"] },
       { name: "Ložnice", scenes: ["6-lonice---sted", "5-lonice---vstup"] },
-      { name: "Dětský pokoj", scenes: ["8-dtsk-pokoj---sted", "7-dtsk-pokoj---vstup"] },
+      { name: "Dětský pokoj", scenes: ["7-dtsk-pokoj---vstup", "8-dtsk-pokoj---sted"] },
       { name: "Koupelna", scenes: ["3-koupelna"] },
       { name: "WC", scenes: ["4-wc"] },
       { name: "Vstup", scenes: ["0-vstup"] },
@@ -40,7 +40,7 @@ window.VR_TOURS = {
       {
         id: "2-chodba---sted",
         name: "Chodba - Střed",
-        view: { yaw: 0, pitch: 0, fov: 1.5708 },
+        view: { yaw: 3.1416, pitch: 0, fov: 1.5708 },
         links: [
           { target: "4-wc", yaw: -1.0044, pitch: 0.7415, rotation: 0 },
           { target: "1-chodba", yaw: -2.9751, pitch: 0.7785, rotation: 0 },
@@ -180,7 +180,7 @@ window.VR_TOURS = {
       {
         id: "4-koupelna",
         name: "Koupelna",
-        view: { yaw: 0, pitch: 0, fov: 1.5708 },
+        view: { yaw: -0.55, pitch: 0.0225, fov: 1.5708 },
         links: [
           { target: "2-chodba", yaw: -2.8297, pitch: 0.7082, rotation: 0 },
         ],
@@ -197,7 +197,7 @@ window.VR_TOURS = {
       {
         id: "6-lonice",
         name: "Ložnice",
-        view: { yaw: 0, pitch: 0, fov: 1.5708 },
+        view: { yaw: -1.24, pitch: 0.0375, fov: 1.5708 },
         links: [
           { target: "5-lonice---vstup", yaw: -1.6118, pitch: 0.3285, rotation: 0 },
         ],
