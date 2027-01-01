@@ -500,12 +500,47 @@ section {
 .vr-layout {
   display: grid;
   grid-template-columns: minmax(170px, 1fr) 5fr;
-  gap: var(--gap);
+  grid-template-rows: auto 1fr;
+  gap: 1rem var(--gap);
+}
+
+/* Přepínač bytů */
+.vr-flats {
+  display: flex;
+}
+
+.vr-flats button {
+  flex: 1;
+  min-height: 2.9rem;
+  background: none;
+  border: 1px solid var(--text-color);
+  color: var(--text-color);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.vr-flats button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.vr-flats button:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.vr-flats button[aria-pressed="true"] {
+  background: var(--text-color);
+  color: #fff;
 }
 
 .vr-rooms {
   display: flex;
   flex-direction: column;
+}
+
+.vr-rooms[hidden] {
+  display: none;
 }
 
 .vr-rooms button {
@@ -533,6 +568,7 @@ section {
 }
 
 .vr-wrapper {
+  grid-area: 1 / 2 / span 2;
   position: relative;
   height: 80vh;
   overflow: hidden;
@@ -1040,8 +1076,14 @@ footer .container {
   /* Prohlídka od kraje ke kraji, místnosti v jednom posuvném řádku */
   .vr-layout {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
     gap: 0.6rem;
     margin-inline: -10vw;
+  }
+
+  .vr-flats {
+    order: -2; /* přepínač bytů nad prohlídkou */
+    padding-inline: 10vw;
   }
 
   .vr-rooms {
@@ -1078,6 +1120,7 @@ footer .container {
   }
 
   .vr-wrapper {
+    grid-area: auto;
     order: -1; /* místnosti pod prohlídkou */
     width: 100%;
     height: auto;

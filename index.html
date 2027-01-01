@@ -170,7 +170,7 @@
 
       <section id="projekty">
         <div class="container">
-          <h2>Projekty</h2>
+          <h2>Vybrané projekty</h2>
 
           <div class="project-list">
             <article class="project" id="hasicska-zbrojnice">
@@ -429,7 +429,20 @@
           </div>
 
           <div class="vr-layout">
-            <div class="vr-rooms" role="group" aria-label="Místnosti">
+            <div class="vr-flats" role="group" aria-label="Byt">
+              <button type="button" data-flat="3kk" aria-pressed="true">
+                Byt 3+kk
+              </button>
+              <button type="button" data-flat="2kk" aria-pressed="false">
+                Byt 2+kk
+              </button>
+            </div>
+            <div
+              class="vr-rooms"
+              data-flat="3kk"
+              role="group"
+              aria-label="Místnosti"
+            >
               <button
                 type="button"
                 data-scene="10-obvk"
@@ -478,6 +491,71 @@
               <button
                 type="button"
                 data-scene="4-wc"
+                aria-pressed="false"
+              >
+                WC
+              </button>
+              <button
+                type="button"
+                data-scene="0-vstup"
+                aria-pressed="false"
+              >
+                Vstup
+              </button>
+            </div>
+            <div
+              class="vr-rooms"
+              data-flat="2kk"
+              role="group"
+              aria-label="Místnosti"
+              hidden
+            >
+              <button
+                type="button"
+                data-scene="8-obvk"
+                aria-pressed="true"
+              >
+                Obývací pokoj
+              </button>
+              <button
+                type="button"
+                data-scene="7-kuchyn"
+                aria-pressed="false"
+              >
+                Kuchyně
+              </button>
+              <button
+                type="button"
+                data-scene="2-chodba"
+                aria-pressed="false"
+              >
+                Chodba
+              </button>
+              <button
+                type="button"
+                data-scene="6-lonice"
+                data-also="5-lonice---vstup"
+                aria-pressed="false"
+              >
+                Ložnice
+              </button>
+              <button
+                type="button"
+                data-scene="1-atna"
+                aria-pressed="false"
+              >
+                Šatna
+              </button>
+              <button
+                type="button"
+                data-scene="4-koupelna"
+                aria-pressed="false"
+              >
+                Koupelna
+              </button>
+              <button
+                type="button"
+                data-scene="3-wc"
                 aria-pressed="false"
               >
                 WC

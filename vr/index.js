@@ -1,6 +1,12 @@
 // Virtuální prohlídka, postavená na knihovně Marzipano (vendor/marzipano.js)
 (() => {
-  const TILES = "tiles-1500";
+  // Byt z adresy, třeba index.html?byt=2kk. Bez něj se otevře 3+kk.
+  const flat = new URLSearchParams(window.location.search).get("byt");
+  const TOUR = window.VR_TOURS[flat] || window.VR_TOURS["3kk"];
+  const TILES = TOUR.tiles;
+  const START_ID = TOUR.startId;
+  const START_VIEW = TOUR.startView;
+
   const FACES = ["f", "b", "l", "r", "u", "d"];
   const FACE_SIZE = 1500;
   const LEVELS = [
@@ -9,15 +15,17 @@
     { tileSize: 750, size: FACE_SIZE },
   ];
 
-  // Obývák se otevírá pohledem do kuchyně
-  // (yaw = otočení v radiánech, 0 je pohled na terasu).
-  const START_ID = "10-obvk";
-  const START_VIEW = { yaw: 2.95, pitch: 0.03, fov: Math.PI / 2 };
-
   const pano = document.getElementById("pano");
   const fullscreenButton = document.getElementById("fullscreen");
   const roomsBar = document.getElementById("rooms");
-  const roomButtons = roomsBar.querySelectorAll("button");
+  const roomButtons = TOUR.rooms.map((room) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = room.name;
+    button.dataset.scenes = room.scenes.join(" ");
+    roomsBar.append(button);
+    return button;
+  });
   const embedded = window.parent !== window;
 
   const viewer = new Marzipano.Viewer(pano, {
@@ -34,7 +42,7 @@
 
   // ===== SCÉNY =====
 
-  window.VR_SCENES.forEach((data) => {
+  TOUR.scenes.forEach((data) => {
     const path = `${TILES}/${data.id}`;
     const view = new Marzipano.RectilinearView(data.view, limiter);
     const scene = viewer.createScene({
@@ -68,7 +76,7 @@
     icon.style.transform = `rotate(${link.rotation}rad)`;
 
     const label = document.createElement("span");
-    label.textContent = window.VR_SCENES.find((s) => s.id === link.target).name;
+    label.textContent = TOUR.scenes.find((s) => s.id === link.target).name;
 
     element.append(icon, label);
     element.addEventListener("click", () => switchScene(link.target));

@@ -1,4 +1,4 @@
-// Tlačítka místností vedle virtuální prohlídky
+// Přepínač bytů a tlačítka místností vedle virtuální prohlídky
 document.addEventListener("DOMContentLoaded", () => {
   const frame = document.querySelector(".vr-wrapper iframe");
   const buttons = document.querySelectorAll(".vr-rooms button");
@@ -15,7 +15,32 @@ document.addEventListener("DOMContentLoaded", () => {
   );
   observer.observe(frame);
 
-  const rooms = document.querySelector(".vr-rooms");
+  const roomLists = document.querySelectorAll(".vr-rooms");
+  const flatButtons = document.querySelectorAll(".vr-flats button");
+  let rooms = roomLists[0];
+
+  // Druhý byt se začne stahovat až po kliknutí
+  flatButtons.forEach((flatButton) => {
+    flatButton.addEventListener("click", () => {
+      const flat = flatButton.dataset.flat;
+      if (rooms.dataset.flat === flat) return;
+
+      flatButtons.forEach((other) => {
+        other.setAttribute("aria-pressed", other === flatButton ? "true" : "false");
+      });
+      roomLists.forEach((list) => {
+        list.hidden = list.dataset.flat !== flat;
+        if (!list.hidden) rooms = list;
+      });
+
+      observer.disconnect();
+      frame.title = `Virtuální prohlídka bytu ${flat.replace("kk", "+kk")}`;
+      // replace: tlačítko Zpět nevrací prohlídku, ale předchozí stránku
+      frame.contentWindow.location.replace(
+        new URL(`vr/index.html?byt=${flat}`, document.baseURI),
+      );
+    });
+  });
 
   // Na mobilu jsou místnosti v jednom řádku – aktivní se posune doprostřed
   function centerButton(button) {
@@ -54,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     if (!e.data.vrScene) return;
-    buttons.forEach((button) => {
+    rooms.querySelectorAll("button").forEach((button) => {
       const scenes = (button.dataset.also || "").split(" ");
       const isCurrent =
         button.dataset.scene === e.data.vrScene ||
