@@ -72,16 +72,7 @@
       ]
     },
     {
-      "source": "/vr/tiles-3kk-(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=2592000"
-        }
-      ]
-    },
-    {
-      "source": "/vr/tiles-2kk/(.*)",
+      "source": "/vr/tiles-(.*)",
       "headers": [
         {
           "key": "Cache-Control",
