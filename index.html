@@ -7,8 +7,10 @@
     <meta name="description" content="Fotorealistické 3D vizualizace domů a interiérů pro architekty, developery a interiérové designéry. Virtuální prohlídky bytů a barevné půdorysy." />
     <link rel="canonical" href="https://kubazmedlova.cz/" />
 
-    <link rel="icon" type="image/png" href="img/icon-web.png" />
-    <link rel="apple-touch-icon" href="img/icon-web.png" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
 
     <link
       rel="preload"
@@ -30,7 +32,57 @@
     <meta property="og:description" content="Fotorealistické 3D vizualizace domů a interiérů pro architekty, developery a interiérové designéry. Virtuální prohlídky bytů a barevné půdorysy." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://kubazmedlova.cz/" />
-    <meta property="og:image" content="https://kubazmedlova.cz/img/og-cover.jpg" />
+    <meta property="og:image" content="https://kubazmedlova.cz/img/og-cover-2027.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://kubazmedlova.cz/#web",
+            "name": "kubazmedlova",
+            "url": "https://kubazmedlova.cz/",
+            "inLanguage": "cs",
+            "publisher": {
+              "@id": "https://kubazmedlova.cz/#firma"
+            }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://kubazmedlova.cz/#firma",
+            "name": "kubazmedlova",
+            "url": "https://kubazmedlova.cz/",
+            "description": "Fotorealistické 3D vizualizace domů a interiérů pro architekty, developery a interiérové designéry. Virtuální prohlídky bytů a barevné půdorysy.",
+            "image": "https://kubazmedlova.cz/img/og-cover-2027.jpg",
+            "logo": "https://kubazmedlova.cz/img/icon-512.png",
+            "email": "info@kubazmedlova.cz",
+            "telephone": "+420725554553",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Medlov 31",
+              "postalCode": "664 66",
+              "addressLocality": "Medlov",
+              "addressCountry": "CZ"
+            },
+            "identifier": {
+              "@type": "PropertyValue",
+              "name": "IČO",
+              "value": "21642559"
+            },
+            "founder": {
+              "@type": "Person",
+              "name": "Jakub Marek"
+            },
+            "sameAs": [
+              "https://www.behance.net/kubazmedlova",
+              "https://kubazmedlova.com/"
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
 
   <body>
@@ -340,7 +392,7 @@
                         img/web/8_KOUPELNA-800.avif?v=2 800w,
                         img/web/8_KOUPELNA-1400.avif?v=2 1400w
                       "
-                      sizes="27vw"
+                      sizes="(max-width: 600px) 80vw, 27vw"
                     />
                     <img
                       src="img/web/8_KOUPELNA-1400.webp?v=2"
@@ -348,7 +400,7 @@
                         img/web/8_KOUPELNA-800.webp?v=2 800w,
                         img/web/8_KOUPELNA-1400.webp?v=2 1400w
                       "
-                      sizes="27vw"
+                      sizes="(max-width: 600px) 80vw, 27vw"
                       width="3072"
                       height="4096"
                       alt="Volně stojící vana"
@@ -619,11 +671,11 @@
 
             <div class="price-row">
               <h3>Virtuální prohlídka</h3>
-              <p>Pro developery a&nbsp;prodej bytů. Celý byt zařízený do posledního rohu, k&nbsp;procházení v&nbsp;prohlížeči. K&nbsp;vizualizacím celého bytu za polovinu: 2+kk za 15&nbsp;000&nbsp;Kč, 3+kk za 20&nbsp;000&nbsp;Kč.</p>
+              <p>Pro developery a&nbsp;prodej bytů. Celý byt zařízený do posledního rohu, k&nbsp;procházení v&nbsp;prohlížeči.</p>
               <p class="price">
                 2+kk za 30&nbsp;000&nbsp;Kč<br />
                 3+kk za 40&nbsp;000&nbsp;Kč
-                <span>větší byty podle počtu místností</span>
+                <span>k&nbsp;vizualizacím celého bytu za polovinu</span>
               </p>
             </div>
 
@@ -714,7 +766,7 @@
 
             <h3>Jak pracuji</h3>
             <p>
-              Interiéry nenavrhuji, vizualizuji je. Pošlete výkresy a&nbsp;inspiraci
+              Pošlete výkresy a&nbsp;inspiraci
               a&nbsp;já se k&nbsp;tomu dostanu co nejblíž. Všechno řešíte přímo se mnou
               a&nbsp;rendery dodávám v&nbsp;dohodnutém termínu. Pracuji v&nbsp;Blenderu, zdrojové
               soubory nepředávám. Nedělám technickou dokumentaci, řezy budovou ani

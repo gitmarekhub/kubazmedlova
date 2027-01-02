@@ -1247,8 +1247,13 @@ footer .container {
     grid-column: 1 / -1;
   }
 
-  .project-cover {
-    gap: 10px;
+  /* Na mobilu jeden snímek jako u ostatních projektů */
+  .project-cover picture + picture {
+    display: none;
+  }
+
+  .project-cover img {
+    flex-grow: 1; /* i snímek na výšku přes celou šířku */
   }
 
   /* Na mobilu jeden snímek pod druhým */

@@ -72,7 +72,7 @@
       ]
     },
     {
-      "source": "/vr/tiles-2027/(.*)",
+      "source": "/vr/tiles-3kk-(.*)",
       "headers": [
         {
           "key": "Cache-Control",

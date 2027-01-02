@@ -1,7 +1,9 @@
 // Byty, jejich místnosti, výchozí pohledy a přechody. Úhly jsou v radiánech.
 window.VR_TOURS = {
   "3kk": {
-    tiles: "tiles-2027",
+    // Telefon a tablet: z 6K panoramat. Počítač: z 8K, při přiblížení je ostřejší.
+    tiles: "tiles-3kk-6k",
+    tilesDesktop: "tiles-3kk-8k",
     // Obývák se otevírá pohledem do kuchyně (yaw 0 je pohled na terasu)
     startId: "10-obvk",
     startView: { yaw: 2.95, pitch: 0.03, fov: 1.5708 },

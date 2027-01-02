@@ -3,16 +3,22 @@
   // Byt z adresy, třeba index.html?byt=2kk. Bez něj se otevře 3+kk.
   const flat = new URLSearchParams(window.location.search).get("byt");
   const TOUR = window.VR_TOURS[flat] || window.VR_TOURS["3kk"];
-  const TILES = TOUR.tiles;
+
+  // Jen počítač s myší stahuje větší obrázky, když je byt má
+  const large =
+    TOUR.tilesDesktop &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const TILES = large ? TOUR.tilesDesktop : TOUR.tiles;
   const START_ID = TOUR.startId;
   const START_VIEW = TOUR.startView;
 
   const FACES = ["f", "b", "l", "r", "u", "d"];
-  const FACE_SIZE = 1500;
+  const FACE_SIZE = large ? 2560 : 1500; // strana krychle v px
   const LEVELS = [
-    { tileSize: 250, size: 250, fallbackOnly: true }, // rozmazaný náhled
-    { tileSize: 750, size: 750 },
-    { tileSize: 750, size: FACE_SIZE },
+    // rozmazaný náhled
+    { tileSize: FACE_SIZE / 10, size: FACE_SIZE / 10, fallbackOnly: true },
+    { tileSize: FACE_SIZE / 2, size: FACE_SIZE / 2 },
+    { tileSize: FACE_SIZE / 2, size: FACE_SIZE },
   ];
 
   const pano = document.getElementById("pano");
